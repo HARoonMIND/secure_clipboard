@@ -3,12 +3,17 @@
 The Store only accepts **MSIX packages**, so the flow is:
 Partner Center account → reserve app name → package as MSIX → submit.
 
-## 1. Create a Partner Center account
+## 1. Create a Partner Center account — FREE
 
-1. Go to <https://partner.microsoft.com/dashboard> and register.
-   - Individual account: ~$19 one-time fee
-   - Company account: ~$99
-2. Verify your identity (email/ID — takes a day or two for individuals).
+Since September 2025, registration is **completely free** for individual
+developers (and company accounts) in ~200 markets — the old $19/$99 fees
+are gone and no credit card is needed.
+
+1. Go to <https://storedeveloper.microsoft.com> (start here — this is the
+   free onboarding flow) and click **Get started for free**.
+2. Select **Individual developer**, sign in with your Microsoft account.
+3. Verify identity with a government-issued ID + selfie — takes minutes,
+   then you're dropped straight into Partner Center.
 
 ## 2. Reserve your app name
 
@@ -80,10 +85,22 @@ In Partner Center, on your app:
 
 ## Notes specific to this app
 
-- The exe is **unsigned** right now — fine for the Store (they sign it),
-  but the standalone download will show a SmartScreen warning for users.
-  To kill that warning you need an **EV or OV code-signing certificate**
-  (~$200–400/yr) and `signtool sign /a SecureClipboard.exe`.
+- **Signing is free through the Store**: when you submit an MSIX,
+  Microsoft re-signs it automatically after certification — no
+  certificate to buy, and Store installs show **no SmartScreen warning**.
+- The standalone `SecureClipboard.exe` (direct download) is unsigned, so
+  SmartScreen warns until reputation builds. Free/cheap fixes:
+  - **SignPath Foundation** — free code signing for eligible open-source
+    projects (needs CI-integrated builds, e.g. GitHub Actions; they look
+    for projects with some community traction).
+  - **Azure Artifact Signing** — ~$9.99/month (individuals: US & Canada
+    only; orgs also EU/UK).
+  - **Certum open-source cert** — low-cost option issued to
+    "Open Source Developer".
+  - Or just let SmartScreen reputation build naturally — free, but the
+    warning fades only after enough installs.
+  - Note: EV certificates no longer bypass SmartScreen since 2024 — an
+    expensive EV cert buys nothing extra.
 - Windows Hello, clipboard monitoring and global hotkeys all work inside
   MSIX (`runFullTrust`); no code changes needed.
 - "Run at startup" via the registry Run key works in MSIX too, but the
