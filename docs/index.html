@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Clipboard — a Win+V-style clipboard manager with a locked section</title>
+<style>
+  :root {
+    --bg: #121218; --card: #1c1c26; --border: #2e2e3e;
+    --fg: #eaeaf2; --muted: #9a9aa8; --dim: #7d7d90;
+    --accent: #4c8dff; --accent2: #2f6fd8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--fg); line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    text-align: center; padding: 72px 24px 56px;
+    background: radial-gradient(ellipse at top, #1e2a4a 0%, var(--bg) 60%);
+  }
+  .logo {
+    width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: #fff;
+  }
+  h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.5px; }
+  .tagline { color: var(--muted); font-size: 1.15rem; margin: 12px auto 32px; max-width: 560px; }
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 10px;
+    font-size: 1.05rem; font-weight: 600; text-decoration: none;
+    background: var(--accent); color: #fff; transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--fg); margin-left: 12px; }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .note { color: var(--dim); font-size: .85rem; margin-top: 16px; }
+
+  section { padding: 56px 0; }
+  h2 { font-size: 1.7rem; margin-bottom: 28px; text-align: center; }
+
+  .shots { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .shot {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center;
+  }
+  .shot img { border-radius: 8px; max-width: 380px; width: 100%; display: block; }
+  .shot figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px;
+  }
+  .card .icon { font-size: 22px; margin-bottom: 10px; color: var(--accent); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .92rem; }
+
+  .steps { max-width: 640px; margin: 0 auto; }
+  .step { display: flex; gap: 16px; margin-bottom: 20px; }
+  .step .n {
+    min-width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step p { color: var(--muted); padding-top: 4px; }
+  .step p b { color: var(--fg); }
+
+  code, kbd {
+    background: #26262f; border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 6px; font-family: Consolas, monospace; font-size: .88em;
+  }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 24px;
+    text-align: center; color: var(--dim); font-size: .85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">&#x1F512;</div>
+  <h1>Secure Clipboard</h1>
+  <p class="tagline">A <kbd>Ctrl+Alt+V</kbd> clipboard manager for Windows —
+    everything you copy, plus a locked, encrypted section guarded by Windows Hello.</p>
+  <a class="btn" href="https://github.com/YOUR-USERNAME/secure_clipboard/releases/latest/download/SecureClipboard.exe">Download for Windows</a>
+  <a class="btn ghost" href="https://github.com/YOUR-USERNAME/secure_clipboard">View on GitHub</a>
+  <p class="note">Windows 10/11 &bull; 64-bit &bull; single .exe, no install needed</p>
+</header>
+
+<section>
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure class="shot">
+      <img src="images/popup-light.png" alt="Secure Clipboard popup — light theme">
+      <figcaption>Light theme</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="images/popup-dark.png" alt="Secure Clipboard popup — dark theme">
+      <figcaption>Dark theme</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">&#x1F4CB;</div>
+      <h3>Win+V-style history</h3>
+      <p>A global hotkey opens a popup near your cursor with everything you
+         copied — text and images — newest on top. Click or press Enter to
+         paste straight into the app you were using.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#x1F510;</div>
+      <h3>Encrypted secure section</h3>
+      <p>Lock any item — passwords, keys, private images — and it's masked
+         in the list and encrypted at rest with Windows DPAPI, tied to your
+         Windows account.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#x1F464;</div>
+      <h3>Windows Hello gate</h3>
+      <p>Copying or revealing a locked item asks for your Windows PIN,
+         fingerprint or face — once per session, not every click.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#x1F50D;</div>
+      <h3>Password detection</h3>
+      <p>Copy something that looks like a password and the app suggests
+         saving it in the Secure section — one click to lock it away.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#x1F3A8;</div>
+      <h3>Light, dark &amp; system themes</h3>
+      <p>Follows your Windows theme automatically, or flip between light
+         and dark instantly with the sun/moon toggle in the header.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#x1F4CC;</div>
+      <h3>Pins, search &amp; tabs</h3>
+      <p>Pin items to keep them forever, search your history instantly,
+         and switch between All and Secure tabs in one click.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How to use</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div>
+      <p><b>Download &amp; run</b> — <code>SecureClipboard.exe</code> is a single
+         file, no installer. It sits in the system tray.</p></div>
+    <div class="step"><div class="n">2</div>
+      <p><b>Copy anything</b> — the app records text and images automatically
+         in the background.</p></div>
+    <div class="step"><div class="n">3</div>
+      <p><b>Press <kbd>Ctrl+Alt+V</kbd></b> — pick an item to paste it into the
+         app you were in. Customizable in Settings (Win+V supported too —
+         see the README).</p></div>
+    <div class="step"><div class="n">4</div>
+      <p><b>Lock secrets</b> — hit <b>Lock</b> on any item to encrypt and mask it.
+         Reveal or paste it after a quick Windows PIN check.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with C# / WPF &bull; data stays local in <code>%LOCALAPPDATA%\SecureClipboard</code></p>
+  <p><a href="https://github.com/YOUR-USERNAME/secure_clipboard">Source on GitHub</a>
+     &bull; MIT License</p>
+</footer>
+
+</body>
+</html>

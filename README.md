@@ -34,17 +34,32 @@ dotnet run
 
 ## Publish a single .exe
 
+Fully self-contained single file, native libs bundled and compressed
+(~78 MB, works on any Win10/11 x64 machine):
+
+```powershell
+dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true `
+    -p:IncludeNativeLibrariesForSelfExtract=true `
+    -p:EnableCompressionInSingleFile=true --self-contained true -o publish
+```
+
+Output: `publish\SecureClipboard.exe`
+
 Framework-dependent (needs .NET 10 Desktop Runtime installed):
 
 ```powershell
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true --self-contained false
 ```
 
-Fully self-contained (works anywhere, ~80 MB):
-
 ```powershell
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true --self-contained true
 ```
+
+## Distribution
+
+- `docs/` — GitHub Pages showcase site (features, screenshots, download
+  button). Enable **Settings → Pages → Deploy from branch → main → /docs**.
+- See `STORE.md` for the Microsoft Store submission walkthrough.
 
 ## Data location
 
