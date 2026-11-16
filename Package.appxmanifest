@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="rescap">
+
+  <!-- Replace the 3 placeholders with values from Partner Center:
+       Product management -> Product identity -->
+  <Identity Name="YOUR-PACKAGE-ID-NAME"
+            Publisher="CN=YOUR-PUBLISHER-ID"
+            Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>Secure Clipboard</DisplayName>
+    <PublisherDisplayName>YOUR-PUBLISHER-DISPLAY-NAME</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop"
+                        MinVersion="10.0.17763.0"
+                        MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="SecureClipboard"
+                 Executable="SecureClipboard.exe"
+                 EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Secure Clipboard"
+                          Description="Clipboard manager with an encrypted secure section"
+                          Square150x150Logo="Images\Square150x150Logo.png"
+                          Square44x44Logo="Images\Square44x44Logo.png"
+                          BackgroundColor="transparent">
+        <uap:DefaultTile Square310x310Logo="Images\Square310x310Logo.png"
+                         Wide310x150Logo="Images\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Images\SplashScreen.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

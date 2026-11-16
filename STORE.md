@@ -48,14 +48,29 @@ Requires **Visual Studio 2022** (Community is free) with the
    → choose **Microsoft Store** and sign in with the Partner Center
    account. VS associates the identity and builds `SecureClipboard.msixupload`.
 
-### Option B — Command line
+### Option B — Command line (already set up in this repo)
 
-1. Create an `AppxManifest.xml` with the identity values from Partner
-   Center and `<Capability Name="runFullTrust"/>`.
-2. Build the payload: `dotnet publish -c Release -r win-x64 --self-contained true`
-3. Pack with `makeappx pack` and sign with `signtool` (test cert for
-   sideloading; the Store re-signs on ingestion anyway).
-4. Zip the `.msix` as your upload or use the MSIX Packaging Tool GUI.
+`Package.appxmanifest`, `Images\` tiles and `pack_msix.ps1` are ready.
+
+1. Fill the 3 identity placeholders in `Package.appxmanifest`
+   (`YOUR-PACKAGE-ID-NAME`, `CN=YOUR-PUBLISHER-ID`,
+   `YOUR-PUBLISHER-DISPLAY-NAME`) with the values from Partner Center.
+2. Run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File pack_msix.ps1
+   ```
+
+   It publishes the self-contained payload, injects the manifest +
+   images and produces `SecureClipboard.msix` (unsigned is fine — the
+   Store signs it on ingestion).
+3. Upload `SecureClipboard.msix` in your Partner Center submission.
+
+Optional sideload test before uploading: create a test cert whose
+subject matches the manifest Publisher, sign with
+`signtool sign /fd SHA256 /a /f testcert.pfx /p <pw> SecureClipboard.msix`,
+install the cert to *LocalMachine\TrustedPeople*, then double-click the
+.msix.
 
 ## 4. Create the Store submission
 
