@@ -322,7 +322,8 @@ public partial class MainWindow : Window
     private void Window_Deactivated(object sender, EventArgs e)
     {
         // Don't collapse while the Windows Hello prompt has focus.
-        if (IsVisible && !_verifying) HidePopup();
+        if (Environment.GetEnvironmentVariable("SC_DEMO") == null
+            && IsVisible && !_verifying) HidePopup();
     }
 
     // ---------- helpers ----------
