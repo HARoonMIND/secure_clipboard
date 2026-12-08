@@ -4,6 +4,7 @@ publish/
 msixpub/
 *.msix
 *.msixupload
+*.cer
 *.pdb
 *.user
 .vs/
