@@ -48,6 +48,10 @@ public static class SettingsService
     /// <summary>Adds/removes the app from the per-user Run key.</summary>
     public static void ApplyStartup(bool enable)
     {
+        // Packaged (MSIX) builds autostart via the StartupTask declared in the
+        // manifest instead — a Run-key entry would point at the versioned
+        // WindowsApps path and break on every update.
+        if (NativeMethods.IsPackaged) return;
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);

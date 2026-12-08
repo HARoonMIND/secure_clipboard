@@ -19,6 +19,24 @@ system-tray app, no external dependencies.
 - Search/filter box, settings window (hotkey, autostart, history limit)
 - Lives in the system tray; right-click the icon for Open / Settings / Clear / Exit
 
+## Install (MSIX)
+
+Grab `SecureClipboard.msix` and `SecureClipboard.cer` from the latest
+[release](https://github.com/HARoonMIND/secure_clipboard/releases). The package
+is self-signed, so Windows needs to trust the certificate once (admin prompt):
+
+```powershell
+Import-Certificate -FilePath .\SecureClipboard.cer `
+    -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+Add-AppxPackage .\SecureClipboard.msix
+```
+
+Then launch **Secure Clipboard** from the Start menu — it sits in the system
+tray and starts with Windows (toggle via Task Manager → Startup apps).
+
+Prefer no installer? The self-contained `SecureClipboard.exe` from the same
+release runs standalone.
+
 ## Build & run
 
 ```powershell
@@ -59,6 +77,11 @@ dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true --self-contained 
 
 - `docs/` — GitHub Pages showcase site (features, screenshots, download
   button). Enable **Settings → Pages → Deploy from branch → main → /docs**.
+- `pack_msix_sideload.ps1` — builds `SecureClipboard.msix` +
+  `SecureClipboard.cer` signed with a self-signed cert for GitHub-release
+  installs.
+- `pack_msix.ps1` — builds the unsigned MSIX for Store upload (needs the
+  Partner Center identity filled into `Package.appxmanifest`).
 - See `STORE.md` for the Microsoft Store submission walkthrough.
 
 ## Data location

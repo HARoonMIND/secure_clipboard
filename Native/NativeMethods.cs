@@ -74,6 +74,20 @@ internal static class NativeMethods
     [DllImport("kernel32.dll")]
     public static extern IntPtr LocalFree(IntPtr hMem);
 
+    [DllImport("kernel32.dll")]
+    private static extern int GetCurrentPackageFullName(ref int packageFullNameLength,
+        IntPtr packageFullName);
+
+    /// <summary>True when running inside an MSIX/AppX package.</summary>
+    public static bool IsPackaged { get; } = DetectPackaged();
+
+    private static bool DetectPackaged()
+    {
+        const int APPMODEL_ERROR_NO_PACKAGE = 15700;
+        int len = 0;
+        return GetCurrentPackageFullName(ref len, IntPtr.Zero) != APPMODEL_ERROR_NO_PACKAGE;
+    }
+
     public static void SendCtrlV()
     {
         var inputs = new[]

@@ -22,6 +22,12 @@ public partial class SettingsWindow : Window
         Result = current;
         HotkeyBox.Text = current.HotkeyDisplay;
         StartupBox.IsChecked = current.RunAtStartup;
+        if (NativeMethods.IsPackaged)
+        {
+            StartupBox.IsChecked = true;
+            StartupBox.IsEnabled = false;
+            StartupBox.Content = "Start with Windows (managed by Windows startup apps)";
+        }
         MaxBox.Text = current.MaxItems.ToString();
         _themeChoice = current.Theme;
         MarkThemeChoice();

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sideload variant of Package.appxmanifest for GitHub-release MSIX installs.
+     Publisher must match the self-signed cert subject in pack_msix_sideload.ps1.
+     For Store submission use Package.appxmanifest with Partner Center identity. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="rescap uap5">
+
+  <Identity Name="SecureClipboard"
+            Publisher="CN=HARoonMIND"
+            Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>Secure Clipboard</DisplayName>
+    <PublisherDisplayName>HARoonMIND</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop"
+                        MinVersion="10.0.17763.0"
+                        MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="SecureClipboard"
+                 Executable="SecureClipboard.exe"
+                 EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Secure Clipboard"
+                          Description="Clipboard manager with an encrypted secure section"
+                          Square150x150Logo="Images\Square150x150Logo.png"
+                          Square44x44Logo="Images\Square44x44Logo.png"
+                          BackgroundColor="transparent">
+        <uap:DefaultTile Square310x310Logo="Images\Square310x310Logo.png"
+                         Wide310x150Logo="Images\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Images\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap5:Extension Category="windows.startupTask">
+          <uap5:StartupTask TaskId="SecureClipboardStartup"
+                            Enabled="true"
+                            DisplayName="Secure Clipboard" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
