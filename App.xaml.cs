@@ -118,7 +118,8 @@ public partial class App : System.Windows.Application
         _tray = new WinForms.NotifyIcon
         {
             Text = "Secure Clipboard",
-            Icon = CreateLockIcon(),
+            Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!)
+                   ?? CreateLockIcon(),
             Visible = true
         };
 

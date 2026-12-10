@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>SecureClipboard</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Images\appicon.ico</ApplicationIcon>
     <Version>1.0.0</Version>
   </PropertyGroup>
 
@@ -16,6 +17,8 @@
   <ItemGroup>
     <Content Include="Package.appxmanifest" />
     <Content Include="Images\*.png" />
+    <SplashScreen Include="Images\SplashScreen.png" />
+    <Resource Include="Images\appicon.ico" />
   </ItemGroup>
 
 </Project>
