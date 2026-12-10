@@ -28,6 +28,11 @@ public partial class SettingsWindow : Window
             StartupBox.IsEnabled = false;
             StartupBox.Content = "Start with Windows (managed by Windows startup apps)";
         }
+        else
+        {
+            PortablePanel.Visibility = Visibility.Visible;
+            UpdateStartMenuButton();
+        }
         MaxBox.Text = current.MaxItems.ToString();
         _themeChoice = current.Theme;
         MarkThemeChoice();
@@ -89,6 +94,28 @@ public partial class SettingsWindow : Window
         parts.Add(key.ToString());
         _capturedDisplay = string.Join("+", parts);
         HotkeyBox.Text = _capturedDisplay;
+    }
+
+    private void UpdateStartMenuButton() =>
+        StartMenuBtn.Content = ShortcutService.StartMenuLinkExists
+            ? "Start menu shortcut — added" : "Add Start menu shortcut";
+
+    private void StartMenu_Click(object sender, RoutedEventArgs e)
+    {
+        try { ShortcutService.Install(); } catch { }
+        UpdateStartMenuButton();
+    }
+
+    private void Uninstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (System.Windows.MessageBox.Show(this,
+            "Remove Secure Clipboard? Its Start-menu shortcut, autostart " +
+            "entry and all saved clipboard history will be deleted.",
+            "Uninstall Secure Clipboard",
+            MessageBoxButton.YesNo, MessageBoxImage.Warning) != System.Windows.MessageBoxResult.Yes)
+            return;
+        ShortcutService.Uninstall();
+        System.Windows.Application.Current.Shutdown();
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)

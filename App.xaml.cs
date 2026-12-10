@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows;
+using SecureClipboard.Native;
 using SecureClipboard.Services;
 using WinForms = System.Windows.Forms;
 
@@ -17,6 +18,13 @@ public partial class App : System.Windows.Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        if (e.Args.Contains("--uninstall"))
+        {
+            ShortcutService.Uninstall();
+            Shutdown();
+            return;
+        }
+
         _mutex = new Mutex(true, @"Local\SecureClipboard.SingleInstance", out var created);
         if (!created)
         {
@@ -51,6 +59,14 @@ public partial class App : System.Windows.Application
             "Password-like text was copied — click to save it securely",
             WinForms.ToolTipIcon.Info);
         CreateTrayIcon();
+
+        // Portable mode: make sure there's a Start-menu icon and an
+        // Uninstall entry in Settings → Apps. MSIX handles its own.
+        if (!NativeMethods.IsPackaged && !ShortcutService.StartMenuLinkExists)
+        {
+            try { ShortcutService.Install(); } catch { }
+        }
+
         base.OnStartup(e);
     }
 

@@ -30,6 +30,14 @@
         <CheckBox x:Name="StartupBox" Content="Start with Windows"
                   Foreground="{DynamicResource FgPrimary}" Margin="0,16,0,0"/>
 
+        <StackPanel x:Name="PortablePanel" Orientation="Horizontal"
+                    Margin="0,16,0,0" Visibility="Collapsed">
+            <Button x:Name="StartMenuBtn" Style="{StaticResource ChipButton}"
+                    Padding="12,4" Click="StartMenu_Click"/>
+            <Button Content="Uninstall" Style="{StaticResource ChipButton}"
+                    Padding="12,4" Margin="8,0,0,0" Click="Uninstall_Click"/>
+        </StackPanel>
+
         <DockPanel Margin="0,16,0,0">
             <TextBlock Text="Max history items:" Foreground="{DynamicResource FgPrimary}"
                        VerticalAlignment="Center"/>

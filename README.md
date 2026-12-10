@@ -18,6 +18,9 @@ system-tray app, no external dependencies.
 - Pin items to keep them; Clear removes everything unpinned
 - Search/filter box, settings window (hotkey, autostart, history limit)
 - Lives in the system tray; right-click the icon for Open / Settings / Clear / Exit
+- Portable mode self-registers: first run adds a **Start-menu shortcut** and an
+  **Uninstall** entry (Settings → Apps → Installed apps) — all per-user, no
+  admin needed. MSIX installs get both from Windows automatically.
 
 ## Install (MSIX)
 
